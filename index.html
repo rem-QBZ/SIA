@@ -1,0 +1,1351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRGY.SANJOSE | Records Management</title>
+   <link rel="stylesheet" href="style.css?v=latest20261215">
+   <link rel="stylesheet" href="document-management.css?v=20261215">
+    
+</head>
+<body>
+
+   <div id="sessionLoadingScreen">
+    <div class="loading-logo">B</div>
+    <h2>BRGY.SANJOSE</h2>
+    <p>Checking your session...</p>
+</div>
+
+<!-- BARANGAYHUB LOGIN PAGE -->
+<div class="page-container" id="authContainer" hidden>
+    <section class="login-card login-card-single" id="loginPage">
+        <!-- BRAND -->
+        <div class="login-brand">
+            <div class="login-brand-mark">B</div>
+            <h1>BRGY.<span>SANJOSE</span></h1>
+            <p>COMMUNITY RECORDS PORTAL</p>
+        </div>
+        <!-- LOGIN PANEL -->
+        <div class="form-panel">
+            <div id="loginPanel">
+                <div class="form-header">
+                    <p class="eyebrow">BARANGAY OFFICE PORTAL</p>
+                    <h2>Staff Access</h2>
+                    <p>Access your barangay records and documents.</p>
+                </div>
+                <!-- EMAIL AND PASSWORD LOGIN -->
+                <form id="emailLoginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email address" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-box">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" id="loginPasswordToggle">Show</button>
+                        </div>
+                    </div>
+                    <div class="forgot-row">
+                        <button type="button" id="forgotPasswordButton" class="forgot-button">Reset password</button>
+                    </div>
+                    <button type="submit" class="login-button">Sign In</button>
+                    <p id="emailLoginMessage" class="auth-status" aria-live="polite"></p>
+                </form>
+                <!-- DIVIDER -->
+
+                <div class="auth-divider" hidden>
+                    <span>OR</span>
+                </div>
+                <!-- GOOGLE SIGN IN -->
+                <button type="button" class="google-signin-button" id="googleSignInButton" hidden>
+                    <span class="google-mark">G</span>
+                    Continue with Google
+                </button>
+                <p id="authMessage" class="auth-status" aria-live="polite"></p>
+                <!-- REGISTRATION LINK -->
+
+
+                <div class="register-prompt" id="publicRegistrationPrompt" hidden>
+    <p>New barangay staff member?</p>
+    <button type="button" id="showRegisterButton" class="text-button">
+        Request Registration
+    </button>
+</div>
+                <div class="access-note">
+                    Authorized barangay staff members only.
+                </div>
+            </div>
+            <!-- REGISTRATION PANEL -->
+            <div id="registrationPanel" hidden>
+                <div class="form-header">
+                    <p class="eyebrow">BARANGAY OFFICE PORTAL</p>
+                    <h2>Staff Registration</h2>
+                    <p>Request access to the BRGY.SANJOSE system.</p>
+                </div>
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="registerFullName">Full Name</label>
+                        <input type="text" id="registerFullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="    ">Google Account Email</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your Gmail address" required>
+                    </div>
+                    <!-- STAFF PASSWORD -->
+<div class="form-group">
+    <label for="registerPassword">Password</label>
+    <input
+        type="password"
+        id="registerPassword"
+        placeholder="Create a password"
+        autocomplete="new-password"
+        minlength="8"
+        required
+    >
+</div>
+
+<!-- CONFIRM PASSWORD -->
+<div class="form-group">
+    <label for="registerConfirmPassword">Confirm Password</label>
+    <input
+        type="password"
+        id="registerConfirmPassword"
+        placeholder="Confirm your password"
+        autocomplete="new-password"
+        minlength="8"
+        required
+    >
+</div>
+                    <div class="form-group">
+                        <label for="registerPosition">Position</label>
+                        <select id="registerPosition" required>
+                            <option value="">Select your position</option>
+                            <option value="Punong Barangay">Punong Barangay</option>
+                            <option value="Barangay Kagawad">Barangay Kagawad</option>
+                            <option value="Barangay Secretary">Barangay Secretary</option>
+                            <option value="Barangay Treasurer">Barangay Treasurer</option>
+                            <option value="Barangay Staff">Barangay Staff</option>
+                        </select>
+                        
+                    </div>
+                   
+                    <button type="submit" class="login-button">Submit Registration</button>
+                    <p id="registrationMessage" class="auth-status" aria-live="polite"></p>
+                </form>
+                <div class="register-prompt">
+                    <p>Already have an account?</p>
+                    <button type="button" id="backToLoginButton" class="text-button">
+                        Back to Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        BRGY.SANJOSE © 2026 | Barangay Office System
+    </footer>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="dashboard-shell" id="dashboardPage" hidden>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="mini-logo">B</div>
+            <div>
+                <h2>BRGY.<span>SANJOSE</span></h2>
+                <p>Records Management</p>
+            </div>
+        </div>
+        <p class="menu-label">MAIN MENU</p>
+
+<nav class="sidebar-nav">
+
+    <button class="nav-link active"
+        data-page="overview"
+        data-title="Dashboard Overview"
+        data-description="Welcome to your barangay information dashboard.">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        Dashboard
+    </button>
+
+
+    <!-- Keep your other navigation buttons here -->
+
+</nav>
+            <button class="nav-link"
+                data-page="members"
+                data-title="Barangay Members"
+                data-description="View barangay officials and staff information.">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                Barangay Members
+            </button>
+            <button class="nav-link"
+                data-page="residents"
+                data-title="Residents Information"
+                data-description="Find and view registered resident information.">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16a3.3 3.3 0 0 1 6.4 0M15 9h3M15 13h3"/></svg></span>
+                Residents Information
+            </button>
+
+            
+
+            <button
+    class="nav-link"
+    data-page="guide"
+    data-title="Document Management"
+    data-description="Manage document guides and resident document requests.">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+               Document Management
+            </button>
+            <button
+                class="nav-link"
+                data-page="statistics"
+                data-title="Resident Graph"
+                data-description="View graphical summaries of registered resident information.">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+                    </svg>
+                </span>
+                Graph
+            </button>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="staff-profile">
+                <div class="staff-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Barangay Staff</small>
+                </div>
+            </div>
+            <button class="logout-button" id="logoutButton">
+                ⇥ Log Out
+            </button>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">BARANGAY OFFICE</p>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p id="pageDescription">Welcome to your barangay information dashboard.</p>
+            </div>
+            <div class="topbar-user">
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Authorized Staff</small>
+                </div>
+                <div class="admin-avatar">A</div>
+            </div>
+        </header>
+        <div class="dashboard-content">
+            <!-- PAGE 1: OVERVIEW -->
+            <section class="dashboard-view" id="overviewPage">
+                <div class="welcome-banner">
+                    <div class="welcome-banner-content">
+                        <span class="welcome-tag">
+                            <span class="welcome-tag-dot"></span>
+                            BARANGAY RECORDS PORTAL
+                        </span>
+                        <h2>Welcome to <strong>BRGY.SANJOSE</strong></h2>
+                        <p>
+                            Manage resident information, barangay records, and
+                            community documents in one organized workspace.
+                        </p>
+                        <div class="welcome-actions">
+                            <button type="button" class="welcome-primary-button"
+                                data-go-page="residents">
+                                Manage Residents <span aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="welcome-secondary-button"
+                                data-go-page="statistics">
+                                View Graph
+                            </button>
+                        </div>
+                    </div>
+                    <div class="welcome-banner-art" aria-hidden="true">
+                        <div class="banner-orbit banner-orbit-one"></div>
+                        <div class="banner-orbit banner-orbit-two"></div>
+                        <div class="banner-monogram">B</div>
+                        <div class="banner-mini-card">
+                            <span class="banner-mini-icon">✓</span>
+                            <div>
+                                <strong>Organized Records</strong>
+                                <small>BRGY.SANJOSE</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- SUMMARY CARDS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-heading">
+                            <span>Total Barangay Members</span>
+                            <span class="stat-icon violet">BM</span>
+                        </div>
+                        <h2 id="totalMembers">0</h2>
+                        <p>Officials and staff</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-heading">
+                            <span>Total Residents</span>
+                            <span class="stat-icon blue">RS</span>
+                        </div>
+                        <h2 id="totalResidents">0</h2>
+                        <p>Registered residents</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-heading">
+                            <span>Available Documents</span>
+                            <span class="stat-icon pink">DC</span>
+                        </div>
+                        <h2 id="totalDocuments">0</h2>
+                        <p>Stored documents</p>
+                    </div>
+                </div>
+                <!-- QUICK ACCESS -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Access</h3>
+                            <p>Choose what you want to access.</p>
+                        </div>
+                    </div>
+                    <div class="quick-grid">
+                        <button class="quick-card" data-go-page="members">
+                            <span class="quick-icon violet-bg">♙</span>
+                            <strong>Barangay Members</strong>
+                            <small>View officials and staff</small>
+                        </button>
+                        <button class="quick-card" data-go-page="residents">
+                            <span class="quick-icon blue-bg">♧</span>
+                            <strong>Residents Information</strong>
+                            <small>Find resident details</small>
+                        </button>
+
+
+
+                        <button class="quick-card" data-go-page="guide">
+                            <span class="quick-icon violet-bg">▧</span>
+                            <strong>Document Guide</strong>
+                            <small>View document requirements</small>
+                        </button>
+                    </div>
+                </div>
+                <div class="information-panel">
+                    <h3>System Purpose</h3>
+                    <p>
+                        BRGY.SANJOSE helps authorized barangay staff
+                        organize member and resident information.
+                        It makes searching for resident records and
+                        available documents easier and faster.
+                    </p>
+                </div>
+            </section>
+
+            
+<!-- PAGE 2: BARANGAY MEMBERS -->
+<section class="dashboard-view" id="membersPage" hidden>
+
+    <!-- HEADER -->
+    <div class="directory-header">
+        <div>
+            <h2>Barangay Officials & Staff</h2>
+            <p>Manage and view barangay member information.</p>
+        </div>
+
+        <div class="resident-toolbar">
+            <div class="member-search-box">
+                <input
+                    type="search"
+                    id="memberSearch"
+                    placeholder="Search name, ID, or position..."
+                >
+            </div>
+
+            <button
+                type="button"
+                class="primary-action-button"
+                id="addMemberButton">
+                + Add Member
+            </button>
+        </div>
+    </div>
+
+
+<!-- MEMBERS TABLE + MEMBER DETAILS -->
+<div class="members-content-layout">
+
+    <!-- MEMBERS TABLE -->
+    <div class="panel members-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Members Directory</h3>
+                <p>List of barangay officials and staff.</p>
+            </div>
+
+            <span id="memberResultCount">0 members</span>
+        </div>
+
+        <div class="table-container">
+            <table class="directory-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Full Name</th>
+                        <th>Position</th>
+                        <th>Contact Number</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="memberTableBody"></tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- MEMBER DETAILS -->
+    <div class="member-detail-panel" id="memberDetailPanel" hidden>
+
+        <div class="member-detail-heading">
+
+            <div>
+                <span class="detail-label">MEMBER DETAILS</span>
+                <h3 id="memberDetailName">Member Name</h3>
+                <p id="memberDetailPosition">Position</p>
+            </div>
+
+            <div class="resident-detail-actions">
+
+                <button
+                    type="button"
+                    class="primary-action-button"
+                    id="editMemberButton">
+                    Edit
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-action-button"
+                    id="deleteMemberButton">
+                    Delete
+                </button>
+
+                <button
+                    type="button"
+                    id="closeMemberDetails">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="member-detail-grid">
+
+            <div class="detail-item">
+                <span>Position</span>
+                <strong id="memberDetailRole"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Contact Number</span>
+                <strong id="memberDetailContact"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Email Address</span>
+                <strong id="memberDetailEmail"></strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- ADD / EDIT MEMBER MODAL -->
+    <div class="resident-modal" id="memberModal" hidden>
+
+        <div
+            class="resident-modal-backdrop"
+            id="memberModalBackdrop">
+        </div>
+
+
+        <div
+            class="resident-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="memberModalTitle">
+
+            <div class="resident-modal-header">
+
+                <div>
+                    <span class="detail-label">
+                        BARANGAY MEMBER MANAGEMENT
+                    </span>
+
+                    <h3 id="memberModalTitle">
+                        Add New Member
+                    </h3>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close-button"
+                    id="closeMemberModal">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="memberForm">
+
+                <input
+                    type="hidden"
+                    id="memberEditId"
+                >
+
+                <div class="resident-form-grid">
+
+                    <input type="hidden" id="memberNameInput">
+
+<div class="form-group full-width">
+    <label for="memberLastNameInput">Last Name</label>
+    <input
+        type="text"
+        id="memberLastNameInput"
+        placeholder="Enter last name"
+        autocomplete="family-name"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="memberFirstNameInput">First Name</label>
+    <input
+        type="text"
+        id="memberFirstNameInput"
+        placeholder="Enter first name"
+        autocomplete="given-name"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="memberMiddleInitialInput">Middle Initial (optional)</label>
+    <input
+        type="text"
+        id="memberMiddleInitialInput"
+        placeholder="e.g. M"
+        maxlength="2"
+        autocomplete="additional-name">
+</div>
+                    </div>
+
+
+                    <div class="form-group full-width">
+                        <label for="memberPositionInput">Position</label>
+
+                        <select id="memberPositionInput" required>
+
+                            <option value="">Select position</option>
+
+                            <option value="Punong Barangay">
+                                Punong Barangay
+                            </option>
+
+                            <option value="Barangay Kagawad">
+                                Barangay Kagawad
+                            </option>
+
+                            <option value="Barangay Secretary">
+                                Barangay Secretary
+                            </option>
+
+                            <option value="Barangay Treasurer">
+                                Barangay Treasurer
+                            </option>
+
+                            <option value="Barangay Health Worker">
+                                Barangay Health Worker
+                            </option>
+
+                            <option value="Barangay Staff">
+                                Barangay Staff
+                            </option>
+
+                            <option value="SK Chairperson">
+                                Barangay SK Chairperson
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="memberContactInput">Contact Number</label>
+
+                        <input
+                            type="tel"
+                            id="memberContactInput"
+                            placeholder="Optional">
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="memberEmailInput">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="memberEmailInput"
+                            placeholder="Optional">
+                    </div>
+
+
+                    <div class="form-group full-width" hidden>
+    <label for="memberOfficeInput">Assigned Office</label>
+
+    <input
+        type="text"
+        id="memberOfficeInput"
+        placeholder="Enter assigned office">
+</div>
+
+                </div>
+
+
+                <p
+                    id="memberFormMessage"
+                    class="auth-status"
+                    aria-live="polite">
+                </p>
+
+
+                <div class="resident-form-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-action-button"
+                        id="cancelMemberForm">
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-action-button"
+                        id="saveMemberButton">
+                        Save Member
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- PAGE 3: RESIDENTS INFORMATION -->
+            <section class="dashboard-view" id="residentsPage" hidden>
+                <!-- HEADER -->
+                <div class="directory-header">
+                    <div>
+                        <h2>Residents Directory</h2>
+                        <p>Manage and view registered resident information.</p>
+                    </div>
+                    <div class="resident-toolbar">
+                        <div class="member-search-box">
+                            <input type="search" id="residentSearch"
+                                placeholder="Search resident name, ID, or address...">
+                        </div>
+                        <button type="button"
+                            class="primary-action-button"
+                            id="addResidentButton">
+                            + Add Resident
+                        </button>
+                    </div>
+                </div>
+<div class="resident-filter-bar">
+    <div class="form-group">
+        <label for="residentPurokFilter">Filter by Purok</label>
+        <select id="residentPurokFilter">
+            <option value="">All Puroks</option>
+            <option value="Purok Nangka">Purok Nangka</option>
+            <option value="Purok Mangga">Purok Mangga</option>
+            <option value="Purok Mango Drive">Purok Mango Drive</option>
+            <option value="Purok Rose">Purok Rose</option>
+            <option value="Purok Camanchilles">Purok Camanchilles</option>
+            <option value="Purok Malinawon">Purok Malinawon</option>
+            <option value="Purok Acacia">Purok Acacia</option>
+            <option value="Purok Cagape">Purok Cagape</option>
+            <option value="Purok Jakusalem">Purok Jakusalem</option>
+            <option value="Purok Talisay">Purok Talisay</option>
+            <option value="Superhighway">Superhighway</option>
+            <option value="Pioneer Village">Pioneer Village</option>
+            <option value="Batanquenio Village">Batanquenio Village</option>
+            <option value="Purok Mahogany">Purok Mahogany</option>
+            <option value="Purok Pomelo">Purok Pomelo</option>
+            <option value="Purok Nindot">Purok Nindot</option>
+        </select>
+    </div>
+    
+
+    <div class="form-group">
+        <label for="residentBloodTypeFilter">Filter by Blood Type</label>
+        <select id="residentBloodTypeFilter">
+            <option value="">All Blood Types</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="Unknown">Unknown</option>
+        </select>
+    </div>
+
+    <button
+        type="button"
+        class="secondary-action-button"
+        id="resetResidentFilters">
+        Reset Filters
+    </button>
+</div>
+<!-- RESIDENTS TABLE + DETAILS -->
+<div class="panel members-panel">
+
+    <!-- PANEL HEADING -->
+    <div class="panel-heading">
+        <div>
+            <h3>Registered Residents</h3>
+            <p>Manage resident records.</p>
+        </div>
+
+        <span id="residentResultCount">0 residents</span>
+    </div>
+
+    <!-- SIDE-BY-SIDE LAYOUT -->
+    <div class="members-content-layout">
+
+        <!-- RESIDENTS TABLE -->
+        <div class="table-container">
+            <table class="directory-table">
+
+                <thead>
+                    <tr>
+                        <th>Resident ID</th>
+                        <th>Full Name</th>
+                        <th>Birthday</th>
+                        <th>Age</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="residentTableBody"></tbody>
+
+            </table>
+        </div>
+
+        <!-- RESIDENT DETAILS -->
+        <div class="member-detail-panel" id="residentDetailPanel" hidden>
+
+            <div class="member-detail-heading">
+
+                <div>
+                    <span class="detail-label">RESIDENT DETAILS</span>
+                    <h3 id="residentDetailName">Resident Name</h3>
+                    <p>Complete resident information</p>
+                </div>
+
+                <div class="resident-detail-actions">
+
+                    <button
+                        type="button"
+                        class="primary-action-button"
+                        id="editResidentButton">
+                        Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        class="delete-action-button"
+                        id="deleteResidentButton">
+                        Delete
+                    </button>
+
+                    <button
+                        type="button"
+                        id="closeResidentDetails">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="member-detail-grid">
+
+
+                <div class="detail-item">
+                    <span>Gender</span>
+                    <strong id="residentDetailGender"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Date of Birth</span>
+                    <strong id="residentDetailBirthday"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Age</span>
+                    <strong id="residentDetailAge"></strong>
+                </div>
+
+                <div class="detail-item resident-address">
+                    <span>Complete Address</span>
+                    <strong id="residentDetailAddress"></strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+                <!-- ADD / EDIT RESIDENT MODAL -->
+                <div class="resident-modal" id="residentModal" hidden>
+                    <div class="resident-modal-backdrop"
+                        id="residentModalBackdrop"></div>
+                    <div class="resident-modal-card"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="residentModalTitle">
+                        <div class="resident-modal-header">
+                            <div>
+                                <span class="detail-label">RESIDENT MANAGEMENT</span>
+                                <h3 id="residentModalTitle">RESIDENT BIODATA</h3>
+                            </div>
+            
+                        </div>
+                        <form id="residentForm">
+                            <input type="hidden" id="residentEditId">
+                            <div class="resident-form-grid">
+                                <div class="biodata-section-title full-width"><span>01</span> Personal Information</div>
+                                <div class="form-group full-width">
+                                    <input type="hidden" id="residentNameInput">
+
+<div class="form-group full-width">
+    <label for="residentLastNameInput">Last Name</label>
+    <input
+        type="text"
+        id="residentLastNameInput"
+        placeholder="Enter last name"
+        autocomplete="family-name"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="residentFirstNameInput">First Name</label>
+    <input
+        type="text"
+        id="residentFirstNameInput"
+        placeholder="Enter first name"
+        autocomplete="given-name"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="residentMiddleInitialInput">Middle Initial (optional)</label>
+    <input
+        type="text"
+        id="residentMiddleInitialInput"
+        placeholder="e.g. M"
+        maxlength="2"
+        autocomplete="additional-name">
+</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentNicknameInput">Nickname</label>
+                                    <input type="text" id="residentNicknameInput" placeholder="Preferred or nick name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentBirthDateInput">Date of Birth</label>
+                                    <input type="date" id="residentBirthDateInput" placeholder="" max="" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentAgeInput">Age</label>
+                                    <input type="text" id="residentAgeInput" placeholder="Calculated from birth date" readonly aria-readonly="true">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="residentBirthPlaceInput">Place of Birth</label>
+                                    <input type="text" id="residentBirthPlaceInput" placeholder="City / municipality">
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentGenderInput">Gender</label>
+                                    <select id="residentGenderInput" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentCivilStatusInput">Civil Status</label>
+                                    <select id="residentCivilStatusInput"><option value="">Select civil status</option><option value="Single">Single</option><option value="Married">Married</option><option value="Widowed">Widowed</option><option value="Separated">Separated</option><option value="Annulled">Annulled</option><option value="Prefer not to say">Prefer not to say</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentReligionInput">Religion</label>
+                                    <input type="text" id="residentReligionInput" placeholder="Religion">
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentCitizenshipInput">Citizenship</label>
+                                    <input type="text" id="residentCitizenshipInput" placeholder="Citizenship">
+                                </div>
+
+                                <div class="form-group">
+    <label for="residentBloodTypeInput">Blood Type</label>
+    <select id="residentBloodTypeInput">
+        <option value="">Select blood type</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="Unknown">Unknown</option>
+    </select>
+</div>
+                                <div class="form-group full-width">
+                                    <label for="residentLanguagesInput">Language Spoken</label>
+                                    <input type="text" id="residentLanguagesInput" placeholder="e.g. Filipino, English">
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentHeightInput">Height</label>
+                                    <input type="text" id="residentHeightInput" placeholder="e.g. 165 cm">
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentWeightInput">Weight</label>
+                                    <input type="text" id="residentWeightInput" placeholder="e.g. 60 kg">
+                                </div>
+                                <div class="biodata-section-title full-width"><span>02</span> Family &amp; Occupation</div>
+                                <div class="form-group full-width">
+                                    <label for="residentSpouseInput">Name of Spouse</label>
+                                    <input type="text" id="residentSpouseInput" placeholder="Spouse full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentOccupationInput">Occupation</label>
+                                    <input type="text" id="residentOccupationInput" placeholder="Occupation / work">
+                                </div>
+                                <fieldset class="form-group full-width government-program-group">
+    <legend>Government Programs</legend>
+
+    <div class="government-program-options">
+        <label>
+            <input type="checkbox" name="residentPrograms" value="PhilHealth">
+            PhilHealth
+        </label>
+
+        <label>
+            <input type="checkbox" name="residentPrograms" value="AKAP">
+            AKAP
+        </label>
+
+        <label>
+            <input type="checkbox" name="residentPrograms" value="YAKAP">
+            YAKAP
+        </label>
+
+        <label>
+            <input type="checkbox" name="residentPrograms" value="4Ps">
+            4Ps
+        </label>
+
+        <label>
+            <input type="checkbox" name="residentPrograms" value="TUPAD">
+            TUPAD
+        </label>
+
+        <label>
+            <input type="checkbox" name="residentPrograms" value="Other">
+            Other
+        </label>
+
+        <label>
+            <input type="checkbox" name="residentPrograms" value="None">
+            None
+        </label>
+
+        <label>
+            <input type="checkbox" name="residentPrograms" value="Unknown">
+            Unknown
+        </label>
+    </div>
+
+    <p class="biodata-help">Select all programs that apply.</p>
+</fieldset>
+                                <div class="biodata-section-title full-width"><span>03</span> Address &amp; Contact</div>
+                                <div class="form-group full-width">
+                                    <label for="residentPresentAddressInput">Present Address</label>
+                                    <textarea id="residentPresentAddressInput" rows="2" placeholder="House no., street, purok, barangay, city"></textarea>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="residentPermanentAddressInput">Permanent Address</label>
+                                    <textarea id="residentPermanentAddressInput" rows="2" placeholder="Complete permanent address"></textarea>
+                                </div>
+
+                                <div class="form-group">
+
+                                    <div class="form-group">
+    <label for="residentHouseholdIdInput">Household ID</label>
+    <button
+    type="button"
+    class="secondary-action-button"
+    id="generateHouseholdIdButton"
+    style="margin-top: 8px; width: 100%;">
+    Generate Household ID
+</button>
+    <input
+        type="text"
+        id="residentHouseholdIdInput"
+        placeholder="e.g. HH-001">
+</div>
+
+<div class="form-group">
+    <label for="residentRelationshipInput">Relationship to Household Head</label>
+    <select id="residentRelationshipInput">
+        <option value="">Select relationship</option>
+        <option value="Self / Household Head">Self / Household Head</option>
+        <option value="Spouse">Spouse</option>
+        <option value="Child">Child</option>
+        <option value="Parent">Parent</option>
+        <option value="Sibling">Sibling</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+    <label for="residentHousingTypeInput">Housing Type</label>
+    <select id="residentHousingTypeInput">
+        <option value="">Select housing type</option>
+        <option value="Owned">Owned</option>
+        <option value="Rented">Rented</option>
+        <option value="Living with relatives">Living with relatives</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+<div class="form-group">
+    <label for="residentIncomeRangeInput">Income Range</label>
+    <select id="residentIncomeRangeInput">
+        <option value="">Select income range</option>
+        <option value="No income">No income</option>
+        <option value="Below ₱10,000">Below ₱10,000</option>
+        <option value="₱10,000–₱19,999">₱10,000–₱19,999</option>
+        <option value="₱20,000–₱29,999">₱20,000–₱29,999</option>
+        <option value="₱30,000–₱49,999">₱30,000–₱49,999</option>
+        <option value="₱50,000 and above">₱50,000 and above</option>
+        <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+</div>
+                                <div class="form-group">
+                                    <label for="residentContactInput">Contact No(s)</label>
+                                    <input type="tel" id="residentContactInput" placeholder="Contact number(s)">
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentEmailInput">Email Address</label>
+                                    <input type="email" id="residentEmailInput" placeholder="Email address">
+                                </div>
+                                <div class="biodata-section-title full-width"><span>04</span> Current Directory Address</div>
+                                <div class="form-group">
+                                    <label for="residentPurokInput">Purok</label>
+                                    <input type="text" id="residentPurokInput" placeholder="Example: Purok 1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentStreetInput">Street</label>
+                                    <input type="text" id="residentStreetInput" placeholder="Enter street" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentBarangayInput">Barangay</label>
+                                    <input type="text" id="residentBarangayInput" placeholder="Enter barangay" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="residentCityInput">City / Municipality</label>
+                                    <input type="text" id="residentCityInput" placeholder="Enter city or municipality" required>
+                                </div>
+                                <p class="biodata-help full-width">Fields other than name, birth date, gender, and current directory address are optional.</p>
+                            </div>
+                            <p id="residentFormMessage" class="auth-status"
+                                aria-live="polite"></p>
+                            <div class="resident-form-actions">
+                                <button type="button"
+                                    class="secondary-action-button"
+                                    id="cancelResidentForm">
+                                    Cancel
+                                </button>
+                                <button type="submit"
+                                    class="primary-action-button"
+                                    id="saveResidentButton">
+                                    Save Resident
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 4: DOCUMENT FINDER -->
+            <section class="dashboard-view" id="documentsPage" hidden>
+                <!-- DOCUMENT SEARCH HEADER -->
+                <div class="directory-header">
+                    <div>
+                        <h2>Find Resident Documents</h2>
+                        <p>Search for a resident and locate their available documents.</p>
+                    </div>
+                    <div class="member-search-box">
+                        <input type="search" id="documentSearch"
+                            placeholder="Search resident name or ID...">
+                    </div>
+                </div>
+
+                
+                <!-- RESIDENT SEARCH RESULTS -->
+                <div class="panel members-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Resident Search Results</h3>
+                            <p>Select a resident to view their documents.</p>
+                        </div>
+                        <span id="documentResidentCount">0 residents</span>
+                    </div>
+                    <div class="table-container">
+                        <table class="directory-table">
+                            <thead>
+                                <tr>
+                                    <th>Resident ID</th>
+                                    <th>Full Name</th>
+                                    <th>Address</th>
+                                    <th>Documents</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documentResidentTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SELECTED RESIDENT DOCUMENTS -->
+                <div class="member-detail-panel" id="residentDocumentPanel" hidden>
+                    <div class="member-detail-heading">
+                        <div>
+                            <span class="detail-label">RESIDENT DOCUMENT RECORDS</span>
+                            <h3 id="documentResidentName">Resident Name</h3>
+                            <p id="documentResidentInfo">Resident information</p>
+                        </div>
+                        <button type="button" id="closeResidentDocuments">Close</button>
+                    </div>
+                    <!-- DOCUMENTS TABLE -->
+                    <div class="table-container">
+                        <table class="directory-table">
+                            <thead>
+                                <tr>
+                                    <th>Document ID</th>
+                                    <th>Document Type</th>
+                                    <th>Date Issued</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="residentDocumentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- DOCUMENT DETAILS -->
+                <div class="member-detail-panel" id="documentDetailPanel" hidden>
+                    <div class="member-detail-heading">
+                        <div>
+                            <span class="detail-label">DOCUMENT DETAILS</span>
+                            <h3 id="selectedDocumentName">Document Name</h3>
+                            <p id="selectedDocumentResident">Resident Name</p>
+                        </div>
+                        <button type="button" id="closeDocumentDetails">Close</button>
+                    </div>
+                    <div class="member-detail-grid">
+                        <div class="detail-item">
+                            <span>Document ID</span>
+                            <strong id="selectedDocumentId"></strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Document Type</span>
+                            <strong id="selectedDocumentType"></strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Date Issued</span>
+                            <strong id="selectedDocumentDate"></strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Status</span>
+                            <strong id="selectedDocumentStatus"></strong>
+                        </div>
+                        <div class="detail-item document-description">
+                            <span>Purpose / Notes</span>
+                            <strong id="selectedDocumentNotes"></strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: RESIDENT GRAPH -->
+            <section class="dashboard-view" id="statisticsPage" hidden>
+                <div class="directory-header">
+                    <div>
+                        <h2>Resident Graph</h2>
+                        <p>View graphical summaries of registered residents.</p>
+                    </div>
+                </div>
+
+                <div class="panel resident-statistics" id="residentStatistics">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Resident Statistics</h3>
+                            <p>View a graphical summary of registered resident information.</p>
+                        </div>
+                        <span class="stats-live-badge">Live resident data</span>
+                    </div>
+
+                    <div class="resident-stat-controls">
+                        <div class="form-group">
+                            <label for="residentStatCategory">Category</label>
+                            <select id="residentStatCategory">
+                                <option value="civilStatus">Civil Status</option>
+                                <option value="ageGroup">Age Group</option>
+                                <option value="gender">Gender</option>
+                                <option value="purok">Purok</option>
+                                <option value="householdSize">Household Size</option>
+<option value="householdPurok">Households per Purok</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="residentStatFilter">Show</label>
+                            <select id="residentStatFilter"></select>
+                        </div>
+                    </div>
+<div class="household-stat-cards">
+    <div class="household-stat-card">
+        <span>Total Households</span>
+        <strong id="householdStatTotal">0</strong>
+    </div>
+
+    <div class="household-stat-card">
+        <span>Average Household Size</span>
+        <strong id="householdStatAverage">0</strong>
+    </div>
+
+    <div class="household-stat-card">
+        <span>Largest Household</span>
+        <strong id="householdStatLargest">0</strong>
+    </div>
+</div>
+                    <div class="resident-stat-summary">
+                        <strong id="residentStatTotal">0</strong>
+                        <span id="residentStatDescription">All Residents</span>
+                    </div>
+
+                    <div class="resident-stat-chart" id="residentStatsChart"
+                        role="img" aria-label="Resident statistics bar graph"></div>
+                </div>
+            </section>
+
+            <!-- PAGE 5: DOCUMENT GUIDE -->
+            <section class="dashboard-view" id="guidePage" hidden>
+                <!-- PAGE HEADER -->
+                <div class="directory-header">
+                    <div>
+                        <h2>Barangay Document Guide</h2>
+                        <p>Find document purposes, typical requirements, and instructions.</p>
+                    </div>
+                    <div class="member-search-box">
+                        <input type="search" id="guideSearch"
+                            placeholder="Search document type or purpose...">
+                    </div>
+                </div>
+                <div class="panel guide-panel">
+    <div class="panel-heading">
+        <div>
+            <h3>Document Guide Directory</h3>
+            <p>Browse document purposes, requirements, and instructions.</p>
+        </div>
+    </div>
+                <!-- GUIDE INFORMATION -->
+                <div class="guide-notice">
+                    <div class="guide-notice-icon">i</div>
+                    <div>
+                        <strong>Document Information</strong>
+                        <p>
+                            This guide provides sample information about common
+                            barangay documents. Always confirm the official
+                            requirements with your barangay office.
+                        </p>
+                    </div>
+                </div>
+                <!-- DOCUMENT GUIDE CARDS -->
+                <div class="guide-grid" id="documentGuideGrid"></div>
+
+                <!-- NO RESULTS -->
+                <div class="guide-empty" id="guideEmptyState" hidden>
+                    <div class="placeholder-icon">▤</div>
+                    <h3>No Documents Found</h3>
+                    <p>Try searching using another document name or purpose.</p>
+                </div>
+                </div>
+            </section>
+
+
+
+        </div>
+    </main>
+</div>
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- SUPABASE CONFIGURATION -->
+<script src="supabase-config.js"></script>
+
+<!-- MAIN BARANGAYHUB SCRIPT -->
+<script src="script.js"></script>
+
+<link rel="stylesheet" href="document-management.css?v=20261215">
+
+<script src="supabase-residents.js?v=latest20261215"></script>
+
+<script src="supabase-members.js"></script>
+
+<script src="supabase-documents.js"></script>
+
+<script src="supabase-document-storage.js"></script>
+
+<script src="supabase-staff-registration.js"></script>
+
+<script src="supabase-document-guides.js"></script>
+
+<script src="supabase-document-requests.js?v=20261215"></script>
+
+</body>
+</html>
+

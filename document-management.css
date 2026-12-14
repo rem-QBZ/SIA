@@ -1,0 +1,194 @@
+/* =====================================================
+   BARANGAYHUB - DOCUMENT MANAGEMENT
+   Tabs, request table, workflow, and status history
+================================================== */
+
+.document-management-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 6px;
+    border: 1px solid #D6E5DF;
+    border-radius: 12px;
+    background: #E8F0EE;
+}
+
+.document-management-tab {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #55706A;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.document-management-tab:hover {
+    background: rgba(255, 255, 255, 0.55);
+    color: #295255;
+}
+
+.document-management-tab.active {
+    background: #FFFFFF;
+    color: #295255;
+    box-shadow: 0 3px 10px rgba(36, 76, 69, 0.10);
+}
+
+.document-management-tab-panel[hidden] {
+    display: none !important;
+}
+
+.document-request-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.document-request-toolbar .member-search-box,
+.document-request-toolbar input,
+.document-request-toolbar select {
+    width: 100%;
+}
+
+.document-request-toolbar select {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #B8CCC6;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #162623;
+    font: inherit;
+}
+
+.document-request-table {
+    min-width: 980px;
+}
+
+.request-status-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-received {
+    background: #E8EEF7;
+    color: #345B8C;
+}
+
+.status-verified {
+    background: #E4F3F8;
+    color: #176B80;
+}
+
+.status-prepared {
+    background: #FFF3D6;
+    color: #8A5A00;
+}
+
+.status-approved {
+    background: #E5F5EC;
+    color: #18794E;
+}
+
+.status-released {
+    background: #DCEFE7;
+    color: #0F5D43;
+}
+
+.request-resident-cell {
+    white-space: pre-line;
+    font-weight: 600;
+}
+
+.request-empty-cell {
+    padding: 28px;
+    color: #61736F;
+    text-align: center;
+}
+
+.document-request-details-card {
+    max-width: 860px;
+}
+
+.request-workflow-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #D6E5DF;
+    border-radius: 11px;
+    background: #F4F8F6;
+}
+
+.request-workflow-box[hidden] {
+    display: none;
+}
+
+.request-workflow-box .form-group {
+    margin: 0;
+}
+
+.request-history-title {
+    margin: 24px 0 12px;
+    color: #295255;
+    font-size: 15px;
+}
+
+.request-history-list {
+    display: grid;
+    gap: 9px;
+}
+
+.request-history-item {
+    padding: 12px 14px;
+    border-left: 4px solid #65D6B4;
+    border-radius: 8px;
+    background: #F4F8F6;
+}
+
+.request-history-item strong {
+    display: block;
+    color: #162623;
+    font-size: 14px;
+}
+
+.request-history-item small {
+    display: block;
+    margin-top: 4px;
+    color: #61736F;
+    font-size: 12px;
+}
+
+.request-history-item p {
+    margin: 8px 0 0;
+    color: #3E524D;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .document-management-tabs {
+        flex-direction: column;
+    }
+
+    .document-request-toolbar,
+    .request-workflow-box {
+        grid-template-columns: 1fr;
+    }
+
+    .request-workflow-box button {
+        width: 100%;
+    }
+}
